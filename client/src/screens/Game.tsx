@@ -326,7 +326,8 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
                 <span className="label">{t.reactions}</span>
                 <div className="row" style={{ flexWrap: 'wrap' }}>
                   {opts.react.map((u) => {
-                    const c = hand.find((x) => x.uid === u)!;
+                    const c = { id: view.optionCards?.[u] ?? hand.find((x) => x.uid === u)?.id ?? '' };
+                    if (!c.id) return null;
                     return <button key={u} className="btn ghost sm" onClick={() => act('respond', { react: u })}>{t[REACT_LABEL[c.id]] as string} · {cardName(c.id, lang)}</button>;
                   })}
                 </div>
@@ -337,7 +338,8 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
                 <span className="label">{pend.kind === 'curse' ? t.cancelCurse : t.pickShield}</span>
                 <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
                   {opts.defend.map((u) => {
-                    const c = hand.find((x) => x.uid === u)!;
+                    const c = { id: view.optionCards?.[u] ?? hand.find((x) => x.uid === u)?.id ?? '' };
+                    if (!c.id) return null;
                     const on = defSel.includes(u);
                     return <Card key={u} id={c.id} lang={lang} t={t} w={78} h={108} sel={on} value={pend.kind === 'curse' ? '✓' : view.blockValues?.[u]}
                       onClick={() => setDefSel((s) => (on ? s.filter((x) => x !== u) : s.length < 2 ? [...s, u] : s))} />;

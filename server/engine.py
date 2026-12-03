@@ -734,6 +734,7 @@ class Game:
                 view['pending']['flags'] = pend['flags']
                 view['options'] = self.options(pid)
                 hand_cards = {c['uid']: c['id'] for c in me.hand}
+                view['optionCards'] = {u: hand_cards[u] for u in view['options']['react'] + view['options']['defend']}
                 view['blockValues'] = {u: self.block_value(me, CARDS[hand_cards[u]], pend) for u in view['options']['defend']}
                 view['dome'] = me.dome
             if self.phase == 'seal' and self.seal and pid in self.seal['waiting']:

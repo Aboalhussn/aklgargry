@@ -390,6 +390,7 @@ export class Game {
     if (pend) {
       v.pending = { src: pend.src, card: pend.card, dmg: pend.dmg, el: pend.el, kind: pend.kind, area: pend.area, guard: pend.guard, flags: pend.flags };
       v.options = this.options(id)!;
+      v.optionCards = Object.fromEntries([...v.options.react, ...v.options.defend].map((u) => [u, me.card(u).id]));
       v.blockValues = Object.fromEntries(v.options.defend.map((u) => [u, this.blockValue(me, CARDS[me.card(u).id], pend)]));
       v.dome = me.dome;
     }

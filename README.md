@@ -5,12 +5,11 @@ An epic-fantasy multiplayer card battle game (2–6 players, private rooms by co
 لعبة معارك بطاقات جماعية بطابع فانتازيا ملحمية، من 2 إلى 6 لاعبين بغرف خاصة بكود، للأندرويد والمتصفح، عربي وإنكليزي.
 
 ## Play
-1. **Deploy the server (one time):** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Aboalhussn/aklgargry)
-   It builds the `Dockerfile` (web client + Flask-SocketIO server) on Render's free plan. Open the URL it gives you — that is the web version of the game.
-2. **Android:** download `akul-karkari-habibi.apk` from the [latest release](https://github.com/Aboalhussn/aklgargry/releases/latest).
-   The APK connects to `https://akul-karkari-habibi.onrender.com` by default. If your Render URL is different, set the repo variable
-   `SERVER_URL` (Settings → Secrets and variables → Actions → Variables) and re-run the "Android APK" workflow, or change it in the app (⚙ on the home screen).
-3. One player taps **Create a room**, shares the 5-letter code, the others **Join**, the host starts.
+- **Website (no server needed):** https://aboalhussn.github.io/aklgargry/ — open it on several phones.
+  One phone taps **Create a room** and shares the 5-letter code; the others **Join**. The creator's phone hosts the match and the
+  others connect to it directly (WebRTC via the free PeerJS broker). Keep the creator's phone open during the match.
+- **Android:** [`akul-karkari-habibi.apk`](https://github.com/Aboalhussn/aklgargry/releases/latest/download/akul-karkari-habibi.apk) — same online mode plus **Play vs CPU** offline.
+- **Optional dedicated server:** the Flask-SocketIO server in `server/` still works (Dockerfile / `render.yaml`). Put its address in ⚙ on the home screen to use it instead of peer-to-peer.
 
 ## Develop
 ```bash

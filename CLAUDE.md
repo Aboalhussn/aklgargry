@@ -55,6 +55,7 @@ Fonts: Aref Ruqaa (Arabic display), Cairo (Arabic UI), Cinzel (English display),
 https://claude.ai/artifact/JZj2tr3sQ7Gz3u6kqURUZN (the files in `design/screens/` are a copy of it).
 
 ## Status (v1)
-- Playable: engine (`server/engine.py`), realtime server (`server/app.py`), full client (`client/`), APK CI, Render deploy.
+- Online play is **serverless peer-to-peer** by default: `client/src/p2p.ts` — the room creator's device hosts the authoritative TS engine, guests connect over WebRTC (PeerJS broker). Site: GitHub Pages (`gh-pages` branch, `.github/workflows/pages.yml`).
+- Optional dedicated server: engine (`server/engine.py`) + Flask-SocketIO (`server/app.py`), used only when a server URL is set in ⚙. Keep both engines in sync.
 - Offline vs CPU (1–5 bots): `client/src/engine.ts` (TS port of the engine — keep in sync with server/engine.py) + `client/src/local.ts` (bot AI). Works with no server.
 - Not yet: player-to-player trade offers (merchant buy/sell and gold cards are in), music.

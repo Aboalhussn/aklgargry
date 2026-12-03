@@ -4,7 +4,7 @@ const T = {
   ar: {
     title: 'اكل كركري حبيبي', tag: 'معركة بطاقات وية أصدقاءك · ٢–٦ لاعبين', name: 'اسمك بالمعركة', namePh: 'اكتب اسمك',
     cpu: 'العب ضد الكمبيوتر', cpuCount: 'كم خصم؟', online: 'وية أصدقاءك (أونلاين)', offlineNote: 'بدون إنترنت', create: 'سوّي غرفة', or: 'أو ادخل غرفة صديقك', code: 'كود الغرفة', join: 'ادخل', how: 'شلون تنلعب؟', settings: 'الإعدادات',
-    server: 'عنوان السيرفر', save: 'حفظ', close: 'سكّر', room: 'غرفة المعركة', sendCode: 'دز الكود لأصدقاءك', copy: 'نسخ', share: 'مشاركة',
+    server: 'عنوان سيرفر خاص (اختياري، اتركه فارغ للعب بدون سيرفر)', save: 'حفظ', close: 'سكّر', room: 'غرفة المعركة', sendCode: 'دز الكود لأصدقاءك', copy: 'نسخ', share: 'مشاركة',
     copied: 'انسخ الكود', warriors: 'المحاربين', waiting: 'ينتظر لاعب…', host: 'صاحب الغرفة', ready: 'جاهز', offline: 'طلع',
     start: 'ابدي المعركة', needTwo: 'تحتاج لاعبين على الأقل', waitHost: 'ننتظر صاحب الغرفة يبدي…', typeMsg: 'اكتب رسالة…', send: 'دز',
     leave: 'اطلع', round: 'الجولة', collapse: 'الانهيار', yourTurn: 'دورك', turnOf: 'دور', pickCard: 'اختار بطاقة، ودوس على الخصم حتى تختاره هدف',
@@ -27,7 +27,7 @@ const T = {
   en: {
     title: 'Akul Karkari Habibi', tag: 'A card battle with your friends · 2–6 players', name: 'Your battle name', namePh: 'Type your name',
     cpu: 'Play vs CPU', cpuCount: 'How many opponents?', online: 'With friends (online)', offlineNote: 'No internet needed', create: 'Create a room', or: "or join a friend's room", code: 'Room code', join: 'Join', how: 'How to play?', settings: 'Settings',
-    server: 'Server address', save: 'Save', close: 'Close', room: 'Battle room', sendCode: 'Send the code to your friends', copy: 'Copy', share: 'Share',
+    server: 'Dedicated server address (optional — leave empty to play without a server)', save: 'Save', close: 'Close', room: 'Battle room', sendCode: 'Send the code to your friends', copy: 'Copy', share: 'Share',
     copied: 'Code copied', warriors: 'Warriors', waiting: 'Waiting for a player…', host: 'Host', ready: 'Ready', offline: 'Left',
     start: 'Start the battle', needTwo: 'You need at least 2 players', waitHost: 'Waiting for the host to start…', typeMsg: 'Type a message…', send: 'Send',
     leave: 'Leave', round: 'Round', collapse: 'Collapse', yourTurn: 'Your turn', turnOf: "Turn:", pickCard: 'Pick a card, then tap an opponent to target them',

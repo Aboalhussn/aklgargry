@@ -1,0 +1,26 @@
+name: Website (GitHub Pages)
+on:
+  push:
+    branches: [main]
+    paths: ['client/**', 'data/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: client
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          touch dist/.nojekyll
+      # publishes client/dist to the gh-pages branch (Settings → Pages → Deploy from branch: gh-pages)
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: client/dist
+          force_orphan: true

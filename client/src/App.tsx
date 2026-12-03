@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { applyLang, dict, savedLang, type Lang } from './i18n';
-import { loadSession, resetSocket, saveSession, socket, type ChatMsg, type Fx, type Lobby as LobbyT, type Session, type View } from './net';
+import { loadSession, saveSession, SocketTransport, type ChatMsg, type Fx, type Lobby as LobbyT, type Session, type View } from './net';
 import { unlockAudio } from './sound';
 import { LocalMatch, ME } from './local';
+import { GuestTransport, HostTransport, newCode, type Transport } from './p2p';
 import Home from './screens/Home';
 import Lobby from './screens/Lobby';
 import Game from './screens/Game';
@@ -43,45 +44,61 @@ export default function App() {
     (toast as unknown as { h?: number }).h = window.setTimeout(() => setMsg(null), 2200);
   }, []);
 
-  const wire = useCallback(() => {
-    const s = socket();
-    s.off();
-    s.on('connect', () => {
-      setOnline(true);
-      const cur = sess.current;
-      if (cur) s.emit('join', { code: cur.code, name: cur.name, token: cur.token });
+  const lobbyRef = useRef(lobby); lobbyRef.current = lobby;
+  const busyRef = useRef(busy); busyRef.current = busy;
+  const langRef = useRef(lang); langRef.current = lang;
+  const tr = useRef<Transport | null>(null);
+  const pending = useRef<{ ev: string; data: Record<string, unknown> } | null>(null);
+  const isHost = useRef(false);
+  const serverMode = () => { try { return !!localStorage.getItem('kk_server'); } catch { return false; } };
+
+  const connect = (make: () => Transport, first: { ev: string; data: Record<string, unknown> }) => {
+    tr.current?.close();
+    const x = make(); tr.current = x; pending.current = first;
+    x.on('connect', () => { setOnline(true); if (pending.current && tr.current === x) x.emit(pending.current.ev, pending.current.data); });
+    x.on('disconnect', () => setOnline(false));
+    x.on('connect_error', () => { setOnline(false); if (busyRef.current) toast(dict(langRef.current).errors.server_down); setBusy(false); });
+    x.on('joined', (d: { code: string; token: string; you: string; chat: ChatMsg[] }) => {
+      const ns = { code: d.code, token: d.token, you: d.you, name: nameRef.current || sess.current?.name || '' };
+      pending.current = { ev: 'join', data: { code: d.code, name: ns.name, token: d.token } };
+      saveSession(isHost.current ? null : ns); setSession(ns); setChat(d.chat || []); setBusy(false);
     });
-    s.on('disconnect', () => setOnline(false));
-    s.on('connect_error', () => { setOnline(false); if (busyRef.current) toast(dict(langRef.current).errors.server_down); setBusy(false); });
-    s.on('joined', (d: { code: string; token: string; you: string; chat: ChatMsg[] }) => {
-      const ns = { code: d.code, token: d.token, you: d.you, name: sess.current?.name || nameRef.current };
-      saveSession(ns); setSession(ns); setChat(d.chat || []); setBusy(false);
-    });
-    s.on('lobby', (l: LobbyT) => { setLobby(l); if (!l.started) setView(null); });
-    s.on('state', (d: { view: View; fx: Fx[] }) => {
+    x.on('lobby', (l: LobbyT) => { setLobby(l); if (!l.started) setView(null); });
+    x.on('state', (d: { view: View; fx: Fx[] }) => {
       setView(d.view);
       if (d.view.phase !== 'over') setInLobby(false);
       if (d.fx?.length) setFxBatch({ id: ++fxId.current, fx: d.fx });
     });
-    s.on('chat', (m: ChatMsg) => setChat((c) => [...c.slice(-80), m]));
-    s.on('fail', (e: { code: string }) => {
+    x.on('chat', (m: ChatMsg) => setChat((c) => [...c.slice(-80), m]));
+    x.on('fail', (e: { code: string }) => {
       setBusy(false);
-      if (['no_room', 'started', 'full'].includes(e.code) && !lobbyRef.current) { saveSession(null); setSession(null); }
+      if (['no_room', 'started', 'full'].includes(e.code) && !lobbyRef.current) { saveSession(null); setSession(null); tr.current?.close(); tr.current = null; }
       toast(dict(langRef.current).errors[e.code] || e.code);
     });
-  }, [toast]);
-  const lobbyRef = useRef(lobby); lobbyRef.current = lobby;
-  const busyRef = useRef(busy); busyRef.current = busy;
-  const langRef = useRef(lang); langRef.current = lang;
+  };
 
-  useEffect(() => { wire(); if (session && socket().connected) socket().emit('join', { code: session.code, name: session.name, token: session.token }); }, []);
+  // a guest who reloads the page rejoins the same room with their token
+  useEffect(() => {
+    if (!session) return;
+    nameRef.current = session.name;
+    const first = { ev: 'join', data: { code: session.code, name: session.name, token: session.token } };
+    connect(() => (serverMode() ? new SocketTransport() : new GuestTransport(session.code)), first);
+  }, []);
 
-  const create = (name: string) => { unlockAudio(); nameRef.current = name; setBusy(true); socket().emit('create', { name }); };
-  const join = (code: string, name: string) => { unlockAudio(); nameRef.current = name; setBusy(true); socket().emit('join', { code, name }); };
-  const leave = () => { socket().emit('leave'); saveSession(null); setSession(null); setLobby(null); setView(null); setChat([]); };
-  const act = (op: string, data: Record<string, unknown> = {}) => { unlockAudio(); if (local.current) local.current.act(op, data); else socket().emit('act', { op, ...data }); };
-  const sendChat = (text: string, emote = false) => { if (local.current) setChat((c) => [...c, { id: String(Date.now()), from: ME, name: nameRef.current || 'You', text, emote, t: Date.now() / 1000 }]); else socket().emit('chat', { text, emote }); };
-  const setServer = (url: string) => { try { if (url) localStorage.setItem('kk_server', url); else localStorage.removeItem('kk_server'); } catch { /* */ } resetSocket(); wire(); };
+  const create = (name: string) => {
+    unlockAudio(); nameRef.current = name; setBusy(true); isHost.current = true;
+    if (serverMode()) return connect(() => new SocketTransport(), { ev: 'create', data: { name } });
+    const go = () => { const code = newCode(); connect(() => new HostTransport(code, go), { ev: 'create', data: { name } }); };
+    go();
+  };
+  const join = (code: string, name: string) => {
+    unlockAudio(); nameRef.current = name; setBusy(true); isHost.current = false;
+    connect(() => (serverMode() ? new SocketTransport() : new GuestTransport(code)), { ev: 'join', data: { code, name } });
+  };
+  const leave = () => { tr.current?.emit('leave'); setTimeout(() => { tr.current?.close(); tr.current = null; }, 200); saveSession(null); setSession(null); setLobby(null); setView(null); setChat([]); };
+  const act = (op: string, data: Record<string, unknown> = {}) => { unlockAudio(); if (local.current) local.current.act(op, data); else tr.current?.emit('act', { op, ...data }); };
+  const sendChat = (text: string, emote = false) => { if (local.current) setChat((c) => [...c, { id: String(Date.now()), from: ME, name: nameRef.current || 'You', text, emote, t: Date.now() / 1000 }]); else tr.current?.emit('chat', { text, emote }); };
+  const setServer = (url: string) => { try { if (url) localStorage.setItem('kk_server', url); else localStorage.removeItem('kk_server'); } catch { /* */ } };
 
   let screen;
   if (localOn && view) {
@@ -91,9 +108,9 @@ export default function App() {
     screen = <Home t={t} lang={lang} setLang={setLang} busy={busy} onCpu={(n, b) => { nameRef.current = n; startCpu(n, b); }} onCreate={create} onJoin={join} onServer={setServer} />;
   } else if (view && lobby.started && !inLobby) {
     screen = <Game t={t} lang={lang} view={view} me={session.you} host={lobby.host} fxBatch={fxBatch} chat={chat} act={act} onChat={sendChat}
-      onRematch={() => socket().emit('start')} onLobby={() => setInLobby(true)} toast={toast} />;
+      onRematch={() => tr.current?.emit('start')} onLobby={() => setInLobby(true)} toast={toast} />;
   } else {
-    screen = <Lobby t={t} lobby={lobby} me={session.you} chat={chat} onStart={() => { unlockAudio(); socket().emit('start'); }} onLeave={leave} onChat={sendChat} toast={toast} />;
+    screen = <Lobby t={t} lobby={lobby} me={session.you} chat={chat} onStart={() => { unlockAudio(); tr.current?.emit('start'); }} onLeave={leave} onChat={sendChat} toast={toast} />;
   }
 
   return (

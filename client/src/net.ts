@@ -13,6 +13,7 @@ export type View = {
   pending?: { src: string; card: string; dmg: number; el: string; kind: string; area: boolean; guard: boolean; flags: Record<string, unknown> };
   options?: { react: string[]; defend: string[] };
   blockValues?: Record<string, number>;
+  optionCards?: Record<string, string>;
   dome?: number;
   seal?: { src: string; card: string; uids: string[] };
 };
@@ -31,16 +32,13 @@ export function serverUrl(): string {
   return Capacitor.isNativePlatform() ? '' : window.location.origin;
 }
 
-let sock: Socket | null = null;
-export function socket(): Socket {
-  if (!sock) {
-    sock = io(serverUrl() || undefined, { transports: ['websocket', 'polling'], reconnection: true, reconnectionDelay: 800 });
-  }
-  return sock;
-}
-export function resetSocket() {
-  sock?.disconnect();
-  sock = null;
+/** Optional dedicated server (Flask-SocketIO). Used only when a server address is set in ⚙. */
+export class SocketTransport {
+  private s: Socket;
+  constructor() { this.s = io(serverUrl() || undefined, { transports: ['websocket', 'polling'], reconnection: true, reconnectionDelay: 800 }); }
+  emit(ev: string, data?: unknown) { this.s.emit(ev, data ?? {}); }
+  on(ev: string, cb: (d: never) => void) { this.s.on(ev, cb as (d: unknown) => void); }
+  close() { this.s.removeAllListeners(); this.s.disconnect(); }
 }
 
 export type Session = { code: string; token: string; you: string; name: string };
