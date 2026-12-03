@@ -8,40 +8,40 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B0A08}
 </style>
 </helmet>
-<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px 22px; background: radial-gradient(ellipse at 50% 28%, #3A120E 0%, #140A07 45%, #060504 100%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column; gap: 14px">
+<div dir="{{dir}}" style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px 22px; background: radial-gradient(ellipse at 50% 28%, #3A120E 0%, #140A07 45%, #060504 100%); color: #F5ECD6; font-family: {{font}}; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-size: 14px; color: #F09A90; font-weight: 700">انتبه! هجوم عليك</span>
+<span style="font-size: 14px; color: #F09A90; font-weight: 700">{{t.warn}}</span>
 <span style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #C8443A; color: #F09A90; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700" dir="ltr">0:12</span>
 </div>
 
 <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px">
 <div style="display: flex; align-items: center; gap: 10px">
-<div style="width: 40px; height: 40px; border-radius: 20px; border: 2px solid #C8443A; background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800">أ</div>
-<span style="font-size: 16px"><b>أحمد</b> يضربك بـ</span>
+<div style="width: 40px; height: 40px; border-radius: 20px; border: 2px solid #C8443A; background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800">{{t.ini}}</div>
+<span style="font-size: 16px">{{t.hits}}</span>
 </div>
 <div style="width: 136px; height: 196px; box-sizing: border-box; border-radius: 16px; border: 2px solid #F09A90; background: #14110B; padding: 6px; display: flex; flex-direction: column; box-shadow: 0 0 50px rgba(200,68,58,0.55); transform: rotate(-3deg)">
-<div style="height: 26px; border-radius: 9px 9px 0 0; background: #A8352C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #FFF8E6">هجوم</div>
+<div style="height: 26px; border-radius: 9px 9px 0 0; background: #A8352C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #FFF8E6">{{t.atk}}</div>
 <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(200,68,58,0.45), #0C0A06 70%)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F0D27A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-3 1-8 8-4-4 8-8z M5 15l-2 6 6-2"></path></svg></div>
 <div style="background: #1C170D; border-top: 1px solid #D4AF37; border-radius: 0 0 9px 9px; padding: 6px; text-align: center; display: flex; flex-direction: column">
-<span style="font-family: 'Aref Ruqaa', serif; font-size: 19px; color: #E8C766; line-height: 1.2">فأس الجبل</span>
+<span style="font-family: {{dispFont}}; font-size: 19px; color: #E8C766; line-height: 1.2">فأس الجبل</span>
 <span style="font-size: 14px; font-weight: 800; color: #F09A90">ضرر 12</span>
 </div>
 </div>
 </div>
 
 <div style="border-radius: 14px; border: 1px solid #3A3020; background: rgba(18,15,9,0.9); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
-<span style="font-size: 14px; color: #B7A986">اختار درعك · إذا تصد بـ <b style="color: #E8C766">{{selName}}</b></span>
-<span style="font-size: 15px; font-weight: 800"><span style="color: #F09A90; text-decoration: line-through; opacity: 0.7" dir="ltr">-12</span>&nbsp;&nbsp;<span style="color: #7FC79A" dir="ltr">{{after}}</span></span>
+<span style="font-size: 14px; color: #B7A986">{{t.pick}} <b style="color: #E8C766">{{selName}}</b></span>
+<span style="font-size: 15px; font-weight: 800"><span style="color: #F09A90; text-decoration: line-through; opacity: 0.7" dir="ltr">-8</span>&nbsp;&nbsp;<span style="color: #7FC79A" dir="ltr">{{after}}</span></span>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{hand}}" as="c" hint-placeholder-count="8">
-<button type="button" onClick="{{c.pick}}" disabled="{{c.off}}" aria-label="{{c.name}}" style="height: 92px; padding: 3px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{c.border}}; background: #14110B; display: flex; flex-direction: column; opacity: {{c.op}}; transform: {{c.lift}}; box-shadow: {{c.shadow}}; font-family: Cairo, sans-serif; color: #F5ECD6">
+<button type="button" onClick="{{c.pick}}" disabled="{{c.off}}" aria-label="{{c.name}}" style="height: 92px; padding: 3px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{c.border}}; background: #14110B; display: flex; flex-direction: column; opacity: {{c.op}}; transform: {{c.lift}}; box-shadow: {{c.shadow}}; font-family: {{font}}; color: #F5ECD6">
 <span style="height: 15px; border-radius: 6px 6px 0 0; background: {{c.color}}; font-size: 10px; font-weight: 800; color: #FFF8E6; display: flex; align-items: center; justify-content: center">{{c.type}}</span>
 <span style="flex: 1; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F0D27A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
 <span style="font-size: 11px; font-weight: 700; color: #E8C766; line-height: 1.3">{{c.name}}</span>
@@ -51,15 +51,20 @@ body{margin:0;background:#0B0A08}
 </div>
 
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
-<a href="Win.dc.html" style="height: 56px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none">دافع بـ {{selName}}</a>
-<a href="Battle.dc.html" style="height: 50px; border-radius: 16px; border: 1.5px solid #5A2420; color: #F09A90; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">خذ الضربة كاملة</a>
+<a href="Win.dc.html" style="height: 56px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none">{{t.defend}} {{selName}}</a>
+<a href="Battle.dc.html" style="height: 50px; border-radius: 16px; border: 1.5px solid #5A2420; color: #F09A90; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">{{t.take}}</a>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 constructor(p) { super(p); this.state = { sel: 1 }; }
 renderVals() {
+const ar = (this.props.lang ?? 'ar') === 'ar';
+const TT = {"ar": {"pick": "اختار درعك · إذا تصد بـ", "defend": "دافع بـ", "warn": "انتبه! هجوم عليك", "ini": "أ", "hits": "أحمد يضربك بـ", "atk": "هجوم", "aname": "كاسرة الموج", "dmg": "ضرر 8", "take": "خذ الضربة كاملة"}, "en": {"pick": "Pick a shield · if you block with", "defend": "Block with", "warn": "Incoming attack!", "ini": "A", "hits": "Ahmed strikes you with", "atk": "ATTACK", "aname": "Tidebreaker", "dmg": "DMG 8", "take": "Take the full hit"}};
+return Object.assign(this.baseVals(ar), { t: ar ? TT.ar : TT.en, dir: ar ? 'rtl' : 'ltr', font: ar ? 'Cairo, sans-serif' : 'Inter, Cairo, sans-serif', dispFont: ar ? "'Aref Ruqaa', serif" : 'Cinzel, serif' });
+}
+baseVals(ar) {
 const I = {
 atk: 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2',
 def: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
@@ -67,10 +72,10 @@ mag: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4 0-3-2-5 0-9z',
 gold: 'M8 4h8l-2 3h-4zM7 9h10c2 3 3 6 3 8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4c0-2 1-5 3-8z',
 curse: 'M12 3a7 7 0 0 0-7 7c0 3 2 4 2 6v2h10v-2c0-2 2-3 2-6a7 7 0 0 0-7-7zM9.5 11h.01M14.5 11h.01'
 };
-const T = { atk: ['هجوم', '#A8352C'], def: ['دفاع', '#7A6420'], mag: ['سحر', '#2F6CA8'], gold: ['ذهب', '#8C6E18'], curse: ['لعنة', '#5E3C91'] };
+const T = { atk: [ar ? 'هجوم' : 'ATTACK', '#A8352C'], def: [ar ? 'دفاع' : 'DEFENSE', '#7A6420'], mag: [ar ? 'سحر' : 'MAGIC', '#2F6CA8'], gold: [ar ? 'ذهب' : 'GOLD', '#8C6E18'], curse: [ar ? 'لعنة' : 'CURSE', '#5E3C91'] };
 const raw = [
-['atk', 'سيف الفجر', 'ضرر 9', 0], ['def', 'درع العنقاء', 'يصد 7', 7], ['mag', 'لهيب التنين', 'MP 6', 0], ['def', 'ترس البرق', 'يصد 10', 10],
-['curse', 'لعنة الضباب', 'MP 4', 0], ['def', 'خوذة الملك', 'يصد 4', 4], ['gold', 'كيس الذهب', '+15', 0], ['mag', 'نبع الشفاء', '+10 HP', 0]
+['atk', ar ? 'ذات اللظى' : 'Emberwake', ar ? 'ضرر 9' : 'DMG 9', 0], ['def', ar ? 'مِجَنّ النحاس' : 'Bronzeward', ar ? 'يصد 5' : 'BLOCK 5', 5], ['mag', ar ? 'نبع أريدو' : 'Lifewell of Eridu', ar ? '+10 صحة' : '+10 HP', 0], ['def', ar ? 'صفائح أور' : 'Runeplate of Ur', ar ? 'يصد 8' : 'BLOCK 8', 8],
+['curse', ar ? 'غشاوة العجاج' : "Haboob's Veil", ar ? 'لعنة' : 'HEX', 0], ['def', ar ? 'سور الفرات' : 'Euphrates Wall', ar ? 'يصد 6' : 'BLOCK 6', 6], ['gold', ar ? 'صرّة الخليفة' : "Caliph's Purse", ar ? '+10 ذهب' : '+10 GOLD', 0], ['atk', ar ? 'همس الإعصار' : 'Galewhisper', ar ? 'ضرر 8' : 'DMG 8', 0]
 ];
 const hand = raw.map((r, i) => {
 const can = r[0] === 'def';
@@ -85,7 +90,7 @@ pick: () => { if (can) this.setState({ sel: i }); }
 };
 });
 const s = raw[this.state.sel];
-return { hand, selName: s[1], after: '-' + Math.max(0, 12 - s[3]) };
+return { hand, selName: s[1], after: '-' + Math.max(0, 8 - s[3]) };
 }
 }
 </script>

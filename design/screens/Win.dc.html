@@ -8,21 +8,21 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B0A08}
 </style>
 </helmet>
-<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 22px 28px; background: radial-gradient(ellipse at 50% 26%, #4A3A12 0%, #1A140A 40%, #060504 100%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<svg width="120" height="96" viewBox="0 0 120 96" role="img" aria-label="تاج" style="filter: drop-shadow(0 0 24px rgba(246,222,141,0.6))">
+<div dir="{{dir}}" style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 22px 28px; background: radial-gradient(ellipse at 50% 26%, #4A3A12 0%, #1A140A 40%, #060504 100%); color: #F5ECD6; font-family: {{font}}; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<svg width="120" height="96" viewBox="0 0 120 96" role="img" aria-label="{{t.crown}}" style="filter: drop-shadow(0 0 24px rgba(246,222,141,0.6))">
 <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6A1C"/></linearGradient></defs>
 <path d="M10 30 L34 52 L60 12 L86 52 L110 30 L100 80 H20 Z" fill="url(#cg)" stroke="#6E5214" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="18" y="80" width="84" height="12" rx="4" fill="url(#cg)" stroke="#6E5214" stroke-width="2"/>
 <circle cx="60" cy="58" r="7" fill="#8E1F1A" stroke="#FFF0B8" stroke-width="2"/>
 <circle cx="10" cy="30" r="5" fill="#FFF0B8"/><circle cx="60" cy="12" r="5" fill="#FFF0B8"/><circle cx="110" cy="30" r="5" fill="#FFF0B8"/>
 </svg>
-<h1 style="margin: 8px 0 0; font-family: 'Aref Ruqaa', serif; font-size: 50px; color: #F0D27A; line-height: 1.1; text-shadow: 0 0 30px rgba(212,175,55,0.6)">انت المنتصر</h1>
-<p style="margin: 0; font-size: 16px; color: #B7A986">صعّدتهم كلهم بـ <span dir="ltr">14</span> جولة</p>
+<h1 style="margin: 8px 0 0; font-family: {{dispFont}}; font-size: 50px; color: #F0D27A; line-height: 1.1; text-shadow: 0 0 30px rgba(212,175,55,0.6)">{{t.win}}</h1>
+<p style="margin: 0; font-size: 16px; color: #B7A986">{{t.sub}}</p>
 
 <div style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 18px">
 <sc-for list="{{rank}}" as="r" hint-placeholder-count="4">
@@ -36,21 +36,26 @@ body{margin:0;background:#0B0A08}
 </div>
 
 <div style="margin-top: auto; width: 100%; display: flex; flex-direction: column; gap: 10px">
-<a href="Battle.dc.html" style="height: 58px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 0 28px rgba(212,175,55,0.4)">معركة ثانية</a>
-<a href="Lobby.dc.html" style="height: 52px; border-radius: 16px; border: 1.5px solid #D4AF37; color: #E8C766; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">رجوع للغرفة</a>
+<a href="Battle.dc.html" style="height: 58px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 0 28px rgba(212,175,55,0.4)">{{t.again}}</a>
+<a href="Lobby.dc.html" style="height: 52px; border-radius: 16px; border: 1.5px solid #D4AF37; color: #E8C766; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">{{t.back}}</a>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["ar","en"],"default":"ar"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 renderVals() {
+const ar = (this.props.lang ?? 'ar') === 'ar';
+const T = {"ar": {"crown": "تاج", "win": "انت المنتصر", "sub": "صعّدتهم كلهم بـ 14 جولة", "again": "معركة ثانية", "back": "رجوع للغرفة"}, "en": {"crown": "Crown", "win": "Victory is yours", "sub": "You ascended them all in 14 rounds", "again": "Rematch", "back": "Back to room"}};
+return Object.assign(this.baseVals(ar), { t: ar ? T.ar : T.en, dir: ar ? 'rtl' : 'ltr', font: ar ? 'Cairo, sans-serif' : 'Inter, Cairo, sans-serif', dispFont: ar ? "'Aref Ruqaa', serif" : 'Cinzel, serif' });
+}
+baseVals(ar) {
 const r = (place, name, ring, note, first) => ({ place, name, initial: name[0], ring, note,
 border: first ? '#D4AF37' : '#3A3020', bg: first ? 'linear-gradient(90deg, #2E240F, #16130D)' : '#16130D', numColor: first ? '#F0D27A' : '#B7A986' });
 return { rank: [
-r('1', 'أبو الحسن', '#D4AF37', 'بقى عنده 12 صحة', true),
-r('2', 'سجاد', '#3F86C9', 'صعد بالجولة 13', false),
-r('3', 'أحمد', '#C8443A', 'صعد بالجولة 10', false),
-r('4', 'مصطفى', '#7B4FB8', 'صعد بالجولة 8', false)
+r('1', ar ? 'أبو الحسن' : 'Abo Al-Hassan', '#D4AF37', ar ? 'بقى عنده 12 صحة' : 'Survived with 12 HP', true),
+r('2', ar ? 'سجاد' : 'Sajjad', '#3F86C9', ar ? 'صعد بالجولة 13' : 'Out in round 13', false),
+r('3', ar ? 'أحمد' : 'Ahmed', '#C8443A', ar ? 'صعد بالجولة 10' : 'Out in round 10', false),
+r('4', ar ? 'مصطفى' : 'Mustafa', '#7B4FB8', ar ? 'صعد بالجولة 8' : 'Out in round 8', false)
 ] };
 }
 }
