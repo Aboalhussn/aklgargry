@@ -40,7 +40,7 @@ button:disabled { cursor: default; opacity: .45; }
 .n-hp { color: var(--hp-t); } .n-mp { color: var(--mp-t); } .n-gold { color: #E8C766; }
 .pill.hp { background: var(--hp-bg); color: var(--hp-t); } .pill.mp { background: var(--mp-bg); color: var(--mp-t); } .pill.gold { background: #2A2312; color: #E8C766; }
 .avatar { width: 44px; height: 44px; border-radius: 22px; border: 2px solid var(--gold); background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
-.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: translateX(-50%); background: #2A2312; color: var(--gold-xl);
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); background: #2A2312; color: var(--gold-xl);
   border: 1px solid var(--gold); padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 50; max-width: 90vw; text-align: center; }
 
 /* cards */
@@ -76,3 +76,4 @@ button:disabled { cursor: default; opacity: .45; }
 .sheet > .inner { width: 100%; max-width: 480px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0; border-top: 1.5px solid var(--gold);
   background: linear-gradient(180deg, #1C150A, #0B0A08); padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); }
 .chat-list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+html[dir="ltr"] .flip-ltr svg { transform: scaleX(-1); }

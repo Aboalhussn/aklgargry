@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: akul-karkari-habibi
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

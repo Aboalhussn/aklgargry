@@ -48,8 +48,12 @@ Fonts: Aref Ruqaa (Arabic display), Cairo (Arabic UI), Cinzel (English display),
 - `assets/icon.svg` — the game icon (source for launcher icons).
 - `data/cards.json` — every card with stats, elements, effects (AR + EN), rarity, draw weight, art brief.
 - `data/rules.md` / `data/rules.en.md` — full rules (Arabic / English). `data/sim.py` — balance simulation.
-- `assets/cards/` — card art (SVG), one file per card id.
+- `client/public/cards/` — card art (Blender renders, JPG), one file per card id. Blender scripts live outside the repo for now.
 - `docs/` — brief and decisions.
 
 ## Live design canvas
 https://claude.ai/artifact/JZj2tr3sQ7Gz3u6kqURUZN (the files in `design/screens/` are a copy of it).
+
+## Status (v1)
+- Playable: engine (`server/engine.py`), realtime server (`server/app.py`), full client (`client/`), APK CI, Render deploy.
+- Not yet: player-to-player trade offers (merchant buy/sell and gold cards are in), bots, sound/music beyond the synthesized slap/clang/chime.
