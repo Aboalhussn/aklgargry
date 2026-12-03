@@ -5,12 +5,13 @@ import { serverUrl } from '../net';
 
 type Props = {
   t: Dict; lang: Lang; setLang: (l: Lang) => void; busy: boolean;
-  onCreate: (name: string) => void; onJoin: (code: string, name: string) => void; onServer: (url: string) => void;
+  onCpu: (name: string, bots: number) => void; onCreate: (name: string) => void; onJoin: (code: string, name: string) => void; onServer: (url: string) => void;
 };
 
 const GEAR = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
 
-export default function Home({ t, lang, setLang, busy, onCreate, onJoin, onServer }: Props) {
+export default function Home({ t, lang, setLang, busy, onCpu, onCreate, onJoin, onServer }: Props) {
+  const [bots, setBots] = useState(3);
   const [name, setName] = useState(() => localStorage.getItem('kk_name') || '');
   const [code, setCode] = useState('');
   const [showSet, setShowSet] = useState(false);
@@ -32,19 +33,32 @@ export default function Home({ t, lang, setLang, busy, onCreate, onJoin, onServe
         </div>
       </div>
 
-      <div className="col" style={{ alignItems: 'center', marginTop: 26, gap: 8 }}>
-        <img src="./icon.svg" alt="" width={150} height={150} style={{ borderRadius: 34, boxShadow: '0 0 50px rgba(212,175,55,.35), 0 16px 40px rgba(0,0,0,.7)' }} />
+      <div className="col" style={{ alignItems: 'center', marginTop: 14, gap: 8 }}>
+        <img src="./icon.svg" alt="" width={120} height={120} style={{ borderRadius: 34, boxShadow: '0 0 50px rgba(212,175,55,.35), 0 16px 40px rgba(0,0,0,.7)' }} />
         <h1 className="title" style={{ fontSize: lang === 'ar' ? 44 : 30, marginTop: 14, textAlign: 'center' }}>{t.title}</h1>
         <p style={{ margin: 0, color: 'var(--muted)', fontSize: 15 }}>{t.tag}</p>
       </div>
 
-      <div className="col" style={{ marginTop: 'auto', gap: 14, paddingTop: 24 }}>
+      <div className="col" style={{ marginTop: 'auto', gap: 12, paddingTop: 18 }}>
         <label className="label" htmlFor="nm">{t.name}</label>
         <input id="nm" className="field" value={name} maxLength={18} placeholder={t.namePh} onChange={(e) => setName(e.target.value)} />
-        <button className="btn" disabled={!nm || busy} onClick={() => { keep(); onCreate(nm); }}>{t.create}</button>
-        <div className="row" style={{ color: 'var(--dim)', fontSize: 13 }}>
-          <div className="grow" style={{ height: 1, background: 'var(--line)' }} /><span>{t.or}</span><div className="grow" style={{ height: 1, background: 'var(--line)' }} />
+        <div className="panel col" style={{ padding: 12, gap: 10, border: '1.5px solid var(--gold)' }}>
+          <div className="row between">
+            <span className="label">{t.cpuCount}</span>
+            <div className="row" style={{ gap: 6 }}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button key={n} onClick={() => setBots(n)} aria-pressed={bots === n} className="ltr"
+                  style={{ width: 38, height: 38, borderRadius: 10, border: `1.5px solid ${bots === n ? 'var(--gold-xl)' : 'var(--line)'}`,
+                    background: bots === n ? '#2A2312' : 'transparent', color: bots === n ? '#E8C766' : 'var(--muted)', fontWeight: 800 }}>{n}</button>
+              ))}
+            </div>
+          </div>
+          <button className="btn" disabled={!nm} onClick={() => { keep(); onCpu(nm, bots); }}>{t.cpu}</button>
         </div>
+        <div className="row" style={{ color: 'var(--dim)', fontSize: 13 }}>
+          <div className="grow" style={{ height: 1, background: 'var(--line)' }} /><span>{t.online}</span><div className="grow" style={{ height: 1, background: 'var(--line)' }} />
+        </div>
+        <button className="btn ghost" disabled={!nm || busy} onClick={() => { keep(); onCreate(nm); }}>{t.create}</button>
         <div className="row">
           <input aria-label={t.code} className="field grow ltr" value={code} maxLength={5} placeholder={t.code}
             style={{ fontFamily: 'Cinzel', letterSpacing: 4, textAlign: 'center', fontSize: 18 }} onChange={(e) => setCode(e.target.value.toUpperCase())} />

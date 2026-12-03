@@ -9,7 +9,7 @@ import { chime, clang, slap } from '../sound';
 type Props = {
   t: Dict; lang: Lang; view: View; me: string; host: string; fxBatch: { id: number; fx: Fx[] } | null; chat: ChatMsg[];
   act: (op: string, data?: Record<string, unknown>) => void; onChat: (text: string, emote?: boolean) => void;
-  onRematch: () => void; onLobby: () => void; toast: (s: string) => void;
+  onRematch: () => void; onLobby: () => void; backLabel?: string; toast: (s: string) => void;
 };
 const RINGS = ['#D4AF37', '#C8443A', '#3F86C9', '#7B4FB8', '#3E9B6A', '#D2A86A'];
 const REACT_LABEL: Record<string, keyof Dict> = {
@@ -34,7 +34,7 @@ function Status({ st, t, size = 22 }: { st: Record<string, number>; t: Dict; siz
   );
 }
 
-export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onChat, onRematch, onLobby, toast }: Props) {
+export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onChat, onRematch, onLobby, backLabel, toast }: Props) {
   const players = view.players;
   const meP = players.find((p) => p.id === me) as PlayerV;
   const foes = players.filter((p) => p.id !== me);
@@ -113,7 +113,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
       } else if (e.t === 'react' || e.t === 'sealed') {
         later(d, () => toast(`${name(String(e.by))}: ${cardName(String(e.card), lang)}`)); delay += 300;
       } else if (e.t === 'ascend') {
-        later(d, () => toast(lang === 'ar' ? `${name(String(e.to))} صعد!` : `${name(String(e.to))} ascended!`)); delay += 400;
+        later(d, () => toast(e.to === me ? (lang === 'ar' ? 'صعدت!' : 'You ascended!') : (lang === 'ar' ? `${name(String(e.to))} صعد!` : `${name(String(e.to))} ascended!`))); delay += 400;
       } else if (e.t === 'turn' && e.p === me) {
         later(d, () => chime());
       } else if (e.t === 'gold' || e.t === 'steal_gold' || e.t === 'tribute') {
@@ -398,7 +398,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
               ))}
             </div>
             {host === me && <button className="btn" style={{ width: '100%' }} onClick={onRematch}>{t.again}</button>}
-            <button className="btn ghost" style={{ width: '100%' }} onClick={onLobby}>{t.back}</button>
+            <button className="btn ghost" style={{ width: '100%' }} onClick={onLobby}>{backLabel ?? t.back}</button>
           </div>
         </div>
       )}

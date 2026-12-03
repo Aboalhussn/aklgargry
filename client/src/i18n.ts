@@ -3,7 +3,7 @@ export type Lang = 'ar' | 'en';
 const T = {
   ar: {
     title: 'اكل كركري حبيبي', tag: 'معركة بطاقات وية أصدقاءك · ٢–٦ لاعبين', name: 'اسمك بالمعركة', namePh: 'اكتب اسمك',
-    create: 'سوّي غرفة', or: 'أو ادخل غرفة صديقك', code: 'كود الغرفة', join: 'ادخل', how: 'شلون تنلعب؟', settings: 'الإعدادات',
+    cpu: 'العب ضد الكمبيوتر', cpuCount: 'كم خصم؟', online: 'وية أصدقاءك (أونلاين)', offlineNote: 'بدون إنترنت', create: 'سوّي غرفة', or: 'أو ادخل غرفة صديقك', code: 'كود الغرفة', join: 'ادخل', how: 'شلون تنلعب؟', settings: 'الإعدادات',
     server: 'عنوان السيرفر', save: 'حفظ', close: 'سكّر', room: 'غرفة المعركة', sendCode: 'دز الكود لأصدقاءك', copy: 'نسخ', share: 'مشاركة',
     copied: 'انسخ الكود', warriors: 'المحاربين', waiting: 'ينتظر لاعب…', host: 'صاحب الغرفة', ready: 'جاهز', offline: 'طلع',
     start: 'ابدي المعركة', needTwo: 'تحتاج لاعبين على الأقل', waitHost: 'ننتظر صاحب الغرفة يبدي…', typeMsg: 'اكتب رسالة…', send: 'دز',
@@ -20,13 +20,13 @@ const T = {
       need_two: 'تحتاج لاعبين على الأقل', not_your_turn: 'مو دورك', no_mp: 'ما عندك مانا كافية', muted: 'أنت مسكّت، ما تگدر تسحر',
       need_target: 'اختار خصم أول', cannot_buy: 'ما تگدر تشتري هسه', cannot_sell: 'بعت مرة بهالدور', bad_plus: 'هاي ما تنضاف على هالسلاح',
       reaction_only: 'هاي بطاقة رد، تستعملها من يهجمون عليك', defense_only: 'هاي بطاقة دفاع، تستعملها من يهجمون عليك',
-      needs_weapon: 'هجوم+ تنضاف على سلاح', cannot: 'ما تگدر', bad_target: 'هدف غلط', disconnected: 'انقطع الاتصال، دنحاول نرجع…' } as Record<string, string>,
+      needs_weapon: 'هجوم+ تنضاف على سلاح', cannot: 'ما تگدر', bad_target: 'هدف غلط', disconnected: 'انقطع الاتصال، دنحاول نرجع…', server_down: 'ما گدرت أوصل للسيرفر. العب ضد الكمبيوتر، أو شغّل السيرفر وحط عنوانه من ⚙' } as Record<string, string>,
     st: { poison: 'مسموم', burn: 'محروق', fog: 'ضباب', freeze: 'متجمد', wither: 'ضعيف', mute: 'مسكّت', leech: 'علقة', doom: 'الأجل' } as Record<string, string>,
     type: { attack: 'هجوم', attackPlus: 'هجوم+', defense: 'دفاع', magic: 'سحر', curse: 'لعنة', gold: 'ذهب', special: 'خاصة', guardian: 'حارس', legendary: 'أسطورية' } as Record<string, string>,
   },
   en: {
     title: 'Akul Karkari Habibi', tag: 'A card battle with your friends · 2–6 players', name: 'Your battle name', namePh: 'Type your name',
-    create: 'Create a room', or: "or join a friend's room", code: 'Room code', join: 'Join', how: 'How to play?', settings: 'Settings',
+    cpu: 'Play vs CPU', cpuCount: 'How many opponents?', online: 'With friends (online)', offlineNote: 'No internet needed', create: 'Create a room', or: "or join a friend's room", code: 'Room code', join: 'Join', how: 'How to play?', settings: 'Settings',
     server: 'Server address', save: 'Save', close: 'Close', room: 'Battle room', sendCode: 'Send the code to your friends', copy: 'Copy', share: 'Share',
     copied: 'Code copied', warriors: 'Warriors', waiting: 'Waiting for a player…', host: 'Host', ready: 'Ready', offline: 'Left',
     start: 'Start the battle', needTwo: 'You need at least 2 players', waitHost: 'Waiting for the host to start…', typeMsg: 'Type a message…', send: 'Send',
@@ -43,7 +43,7 @@ const T = {
       need_two: 'You need at least 2 players', not_your_turn: "It's not your turn", no_mp: 'Not enough mana', muted: "You're silenced and can't cast magic",
       need_target: 'Pick an opponent first', cannot_buy: "You can't buy right now", cannot_sell: 'You already sold this turn', bad_plus: "That can't go on this weapon",
       reaction_only: 'This is a reaction card — use it when attacked', defense_only: 'This is a defense card — use it when attacked',
-      needs_weapon: 'Attack+ goes on a weapon', cannot: "You can't do that", bad_target: 'Invalid target', disconnected: 'Connection lost, reconnecting…' } as Record<string, string>,
+      needs_weapon: 'Attack+ goes on a weapon', cannot: "You can't do that", bad_target: 'Invalid target', disconnected: 'Connection lost, reconnecting…', server_down: "Couldn't reach the server. Play vs CPU, or deploy the server and set its address in ⚙" } as Record<string, string>,
     st: { poison: 'Poisoned', burn: 'Burning', fog: 'Fog', freeze: 'Frozen', wither: 'Weakened', mute: 'Silenced', leech: 'Leech', doom: 'Doom' } as Record<string, string>,
     type: { attack: 'ATTACK', attackPlus: 'ATTACK+', defense: 'DEFENSE', magic: 'MAGIC', curse: 'CURSE', gold: 'GOLD', special: 'SPECIAL', guardian: 'GUARDIAN', legendary: 'LEGENDARY' } as Record<string, string>,
   },

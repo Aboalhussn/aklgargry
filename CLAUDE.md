@@ -9,7 +9,7 @@ Do NOT copy God Field names, art, gods or exact cards — everything is our own.
 
 ## Owner decisions (do not change without asking)
 - Platforms: Android APK + web (same codebase). Portrait only.
-- Multiplayer: **private rooms joined by a code**, 2–6 players. No public matchmaking, no bots (for now).
+- Multiplayer: **private rooms joined by a code**, 2–6 players, plus an offline **vs CPU** mode (1–5 bots). No public matchmaking.
 - Turn-based: each player's turn is one step of the round. Last player alive wins (HP 0 = "صعد" / ascended).
 - Cards: dealt randomly at game start; **every used card is replaced by a new random card** from a weighted pool. No deck building.
 - Resources: HP (red), MP (blue), Gold (gold). Show them as **colored numbers only** (no "HP/MP/G" labels).
@@ -56,4 +56,5 @@ https://claude.ai/artifact/JZj2tr3sQ7Gz3u6kqURUZN (the files in `design/screens/
 
 ## Status (v1)
 - Playable: engine (`server/engine.py`), realtime server (`server/app.py`), full client (`client/`), APK CI, Render deploy.
-- Not yet: player-to-player trade offers (merchant buy/sell and gold cards are in), bots, sound/music beyond the synthesized slap/clang/chime.
+- Offline vs CPU (1–5 bots): `client/src/engine.ts` (TS port of the engine — keep in sync with server/engine.py) + `client/src/local.ts` (bot AI). Works with no server.
+- Not yet: player-to-player trade offers (merchant buy/sell and gold cards are in), music.
