@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>الغرفة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A08}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 20px 28px; background: radial-gradient(ellipse at 50% 0%, #2A210D 0%, #0B0A08 55%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Home.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #3A3020; color: #E8C766; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<h1 style="margin: 0; font-size: 20px; font-weight: 800">غرفة المعركة</h1>
+</div>
+
+<div style="border: 1.5px solid #D4AF37; border-radius: 20px; background: linear-gradient(180deg, #1F190C, #120F09); padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 0 30px rgba(212,175,55,0.18)">
+<span style="font-size: 13px; color: #B7A986">دز الكود لأصدقاءك</span>
+<span dir="ltr" style="font-family: Cinzel, serif; font-size: 44px; font-weight: 700; letter-spacing: 10px; color: #E8C766; line-height: 1">K7Q2X</span>
+<div style="display: flex; gap: 10px; width: 100%">
+<button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #3A3020; background: #16130D; color: #E8C766; font-family: Cairo, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>نسخ</button>
+<button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #3A3020; background: #16130D; color: #E8C766; font-family: Cairo, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>مشاركة</button>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #E8C766">المحاربين</h2>
+<span style="font-size: 14px; color: #B7A986"><span dir="ltr">4 / 6</span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{players}}" as="p" hint-placeholder-count="6">
+<sc-if value="{{p.joined}}" hint-placeholder-val="{{ true }}">
+<div style="height: 64px; box-sizing: border-box; border-radius: 16px; border: 1px solid #3A3020; background: #16130D; padding: 0 12px; display: flex; align-items: center; gap: 10px">
+<div style="width: 40px; height: 40px; border-radius: 20px; border: 2px solid {{p.ring}}; background: #241D0F; color: #F5ECD6; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">{{p.initial}}</div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+<span style="font-size: 12px; color: {{p.tagColor}}">{{p.tag}}</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{p.empty}}" hint-placeholder-val="{{ false }}">
+<div style="height: 64px; box-sizing: border-box; border-radius: 16px; border: 1.5px dashed #3A3020; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #6F6450">ينتظر لاعب…</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="flex: 1; min-height: 0; border-radius: 16px; background: #100D08; border: 1px solid #2A2418; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-end">
+<p style="margin: 0; font-size: 14px"><b style="color: #E8C766">أحمد:</b> يلا بسرعة خلّي نبدي</p>
+<p style="margin: 0; font-size: 14px"><b style="color: #8EC3F2">سجاد:</b> اليوم أصعّدكم كلكم</p>
+<div style="display: flex; gap: 8px">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">رسالة</label>
+<input id="msg" type="text" placeholder="اكتب رسالة…" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #3A3020; background: #16130D; color: #F5ECD6; padding: 0 12px; font-family: Cairo, sans-serif; font-size: 14px">
+<button type="button" aria-label="إيموجي" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #3A3020; background: #16130D; color: #E8C766; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"></path></svg></button>
+</div>
+</div>
+
+<a href="Battle.dc.html" style="height: 58px; flex-shrink: 0; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 0 28px rgba(212,175,55,0.35)">ابدي المعركة · <span dir="ltr" style="margin-inline-start: 6px">4</span>&nbsp;لاعبين</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = (name, tag, ring, tagColor) => ({ name, initial: name[0], tag, ring, tagColor, joined: true, empty: false });
+return {
+players: [
+p('أبو الحسن', 'صاحب الغرفة', '#D4AF37', '#E8C766'),
+p('أحمد', 'جاهز', '#C8443A', '#7FC79A'),
+p('سجاد', 'جاهز', '#3F86C9', '#7FC79A'),
+p('مصطفى', 'يختار…', '#7B4FB8', '#B7A986'),
+{ joined: false, empty: true },
+{ joined: false, empty: true }
+]
+};
+}
+}
+</script>
+</body>
+</html>

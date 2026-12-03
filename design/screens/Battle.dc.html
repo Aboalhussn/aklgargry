@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>المعركة دورك</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A08}
+@keyframes kkFlyA{0%{transform:translateX(62px) scale(1);opacity:1}55%{transform:translateX(-92px) rotate(-200deg) scale(1.15);opacity:1}62%,100%{transform:translateX(-92px) scale(.4);opacity:0}}
+@keyframes kkAtkA{0%{transform:translateX(0)}12%{transform:translateX(-12px)}25%,100%{transform:translateX(0)}}
+@keyframes kkHitA{0%,52%{transform:translateX(0)}57%{transform:translateX(-8px) rotate(-6deg)}62%{transform:translateX(7px) rotate(4deg)}68%{transform:translateX(-3px)}74%,100%{transform:translateX(0)}}
+@keyframes kkPopA{0%,52%{opacity:0;transform:translateY(8px) scale(.6)}60%{opacity:1;transform:translateY(-4px) scale(1.3)}85%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes kkFlyB{0%{transform:translateX(62px) scale(1);opacity:1}55%{transform:translateX(-92px) rotate(-200deg) scale(1.15);opacity:1}62%,100%{transform:translateX(-92px) scale(.4);opacity:0}}
+@keyframes kkAtkB{0%{transform:translateX(0)}12%{transform:translateX(-12px)}25%,100%{transform:translateX(0)}}
+@keyframes kkHitB{0%,52%{transform:translateX(0)}57%{transform:translateX(-8px) rotate(-6deg)}62%{transform:translateX(7px) rotate(4deg)}68%{transform:translateX(-3px)}74%,100%{transform:translateX(0)}}
+@keyframes kkPopB{0%,52%{opacity:0;transform:translateY(8px) scale(.6)}60%{opacity:1;transform:translateY(-4px) scale(1.3)}85%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-16px)}}
+@media (prefers-reduced-motion: reduce){.kk-anim *{animation:none!important;opacity:1!important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; padding: 16px 14px 20px; background: radial-gradient(ellipse at 50% 42%, #2B210C 0%, #0D0B07 55%, #060504 100%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; color: #B7A986">الجولة <span dir="ltr" style="color: #F5ECD6; font-weight: 700">7</span></span>
+<span style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D4AF37; color: #E8C766; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M10 2h4"></path></svg><span dir="ltr">0:24</span></span>
+<button type="button" aria-label="الشات" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #3A3020; background: #16130D; color: #E8C766; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{foes}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-label="اختار {{f.name}} هدف" style="border-radius: 14px; border: 1.5px solid {{f.border}}; background: #16130D; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: Cairo, sans-serif; color: #F5ECD6; box-shadow: {{f.glow}}; cursor: pointer">
+<div style="width: 44px; height: 44px; border-radius: 22px; border: 2px solid {{f.ring}}; background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800">{{f.initial}}</div>
+<span style="font-size: 13px; font-weight: 700">{{f.name}}</span>
+<div style="width: 100%; height: 6px; border-radius: 3px; background: #2A1110; overflow: hidden"><div style="height: 100%; width: {{f.hp}}; background: #C8443A"></div></div>
+<div style="display: flex; gap: 8px; font-size: 14px; font-weight: 800"><span style="color: #F09A90" dir="ltr">{{f.hpN}}</span><span style="color: #8EC3F2" dir="ltr">{{f.mp}}</span><span style="color: #E8C766" dir="ltr">{{f.gold}}</span></div>
+<div style="display: flex; gap: 4px; min-height: 22px; align-items: center">
+<sc-for list="{{f.icons}}" as="ic" hint-placeholder-count="1">
+<span role="img" aria-label="{{ic.label}}" title="{{ic.label}}" style="width: 22px; height: 22px; border-radius: 7px; background: {{ic.bg}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ic.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.d}}"></path></svg></span>
+</sc-for>
+</div>
+</button>
+</sc-for>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div class="kk-anim" role="img" aria-label="{{animLabel}}" style="width: 100%; height: 112px; box-sizing: border-box; border-radius: 16px; background: rgba(22,19,13,0.85); border: 1px solid #2A2418; display: flex; align-items: center; justify-content: space-between; padding: 0 20px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; animation: {{aAtk}}">
+<div style="width: 48px; height: 48px; border-radius: 24px; border: 2px solid #D4AF37; background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">أ</div>
+<span style="font-size: 12px; font-weight: 700">أبو الحسن</span>
+</div>
+<div style="flex: 1; height: 70px; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F6DE8D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: translateX(62px); filter: drop-shadow(0 0 6px {{sel.color}}) drop-shadow(0 0 12px rgba(246,222,141,0.8)); animation: {{aFly}}"><path d="{{sel.icon}}"></path></svg>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: {{aHit}}">
+<div style="width: 48px; height: 48px; border-radius: 24px; border: 2px solid {{tgt.ring}}; background: #241D0F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">{{tgt.initial}}</div>
+<span style="font-size: 12px; font-weight: 700">{{tgt.name}}</span>
+<span style="position: absolute; top: -24px; font-size: 18px; font-weight: 800; color: {{popColor}}; white-space: nowrap; opacity: 0; text-shadow: 0 0 10px rgba(0,0,0,0.9); animation: {{aPop}}" dir="ltr">{{pop}}</span>
+</div>
+</div>
+<h2 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-size: 46px; color: #E8C766; text-shadow: 0 0 30px rgba(212,175,55,0.55)">دورك</h2>
+<span style="font-size: 14px; color: #B7A986">اختار بطاقة، ودوس على الخصم حتى تختاره هدف</span>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; border-radius: 14px; border: 1px solid #3A3020; background: #120F09; padding: 8px 12px">
+<span style="font-size: 15px; font-weight: 800">أبو الحسن</span>
+<div style="display: flex; gap: 6px">
+<span style="height: 30px; padding: 0 10px; border-radius: 8px; background: #2A1110; color: #F09A90; display: inline-flex; align-items: center; font-size: 16px; font-weight: 800" dir="ltr">31</span>
+<span style="height: 30px; padding: 0 10px; border-radius: 8px; background: #0F1D2B; color: #8EC3F2; display: inline-flex; align-items: center; font-size: 16px; font-weight: 800" dir="ltr">8</span>
+<span style="height: 30px; padding: 0 10px; border-radius: 8px; background: #2A2312; color: #E8C766; display: inline-flex; align-items: center; font-size: 16px; font-weight: 800" dir="ltr">22</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{hand}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.pick}}" aria-label="{{c.name}}" style="height: 118px; padding: 3px; box-sizing: border-box; border-radius: 10px; border: 2px solid {{c.border}}; background: #14110B; display: flex; flex-direction: column; transform: {{c.lift}}; box-shadow: {{c.shadow}}; font-family: Cairo, sans-serif; color: #F5ECD6; cursor: pointer">
+<span style="height: 16px; border-radius: 6px 6px 0 0; background: {{c.color}}; font-size: 10px; font-weight: 800; color: #FFF8E6; display: flex; align-items: center; justify-content: center">{{c.type}}</span>
+<span style="flex: 1; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, {{c.glow}}, transparent 70%)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F0D27A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg></span>
+<span style="font-size: 11px; font-weight: 700; line-height: 1.3; color: #E8C766">{{c.name}}</span>
+<span style="font-size: 11px; font-weight: 700; padding-bottom: 2px">{{c.value}}</span>
+</button>
+</sc-for>
+</div>
+
+<button type="button" onClick="{{fire}}" style="height: 56px; flex-shrink: 0; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-family: Cairo, sans-serif; font-size: 17px; font-weight: 800; cursor: pointer">{{cta}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: 0, tgt: 0, shot: 0 }; }
+slap() {
+try {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+this.ac = this.ac || new AC();
+const ac = this.ac, t = ac.currentTime + 0.74;
+const len = Math.floor(ac.sampleRate * 0.18), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+const src = ac.createBufferSource(); src.buffer = buf;
+const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 0.7;
+const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.6, t + 0.003); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+src.connect(bp).connect(g).connect(ac.destination); src.start(t);
+const o = ac.createOscillator(), og = ac.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+og.gain.setValueAtTime(0.9, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+o.connect(og).connect(ac.destination); o.start(t); o.stop(t + 0.15);
+} catch (e) {}
+}
+renderVals() {
+const I = {
+atk: 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2',
+def: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+mag: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4 0-3-2-5 0-9z',
+gold: 'M8 4h8l-2 3h-4zM7 9h10c2 3 3 6 3 8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4c0-2 1-5 3-8z',
+curse: 'M12 3a7 7 0 0 0-7 7c0 3 2 4 2 6v2h10v-2c0-2 2-3 2-6a7 7 0 0 0-7-7zM9.5 11h.01M14.5 11h.01'
+};
+const T = {
+atk: ['هجوم', '#A8352C', 'rgba(200,68,58,0.35)'], def: ['دفاع', '#7A6420', 'rgba(212,175,55,0.3)'],
+mag: ['سحر', '#2F6CA8', 'rgba(63,134,201,0.4)'], gold: ['ذهب', '#8C6E18', 'rgba(232,199,102,0.3)'],
+curse: ['لعنة', '#5E3C91', 'rgba(123,79,184,0.45)']
+};
+const raw = [
+['atk', 'سيف الفجر', 'ضرر 9'], ['def', 'درع العنقاء', 'يصد 7'], ['mag', 'لهيب التنين', 'MP 6'], ['atk', 'فأس الجبل', 'ضرر 12'],
+['curse', 'لعنة الضباب', 'MP 4'], ['def', 'خوذة الملك', 'يصد 4'], ['gold', 'كيس الذهب', '+15'], ['mag', 'نبع الشفاء', '+10 HP']
+];
+const hand = raw.map((r, i) => {
+const sel = this.state.sel === i;
+return {
+type: T[r[0]][0], color: T[r[0]][1], glow: T[r[0]][2], icon: I[r[0]], name: r[1], value: r[2],
+border: sel ? '#F6DE8D' : '#5A4A24',
+lift: sel ? 'translateY(-10px)' : 'none',
+shadow: sel ? '0 0 22px rgba(246,222,141,0.55)' : '0 6px 14px rgba(0,0,0,0.5)',
+pick: () => this.setState({ sel: i, shot: 0 })
+};
+});
+const S = {
+curse: { label: 'ملعون', color: '#C9AEF0', bg: '#2A1A40', d: 'M12 3a7 7 0 0 0-7 7c0 3 2 4 2 6v2h10v-2c0-2 2-3 2-6a7 7 0 0 0-7-7zM9.5 11h.01M14.5 11h.01M10 21h4' },
+fog: { label: 'ضباب', color: '#C3CCD8', bg: '#1E242C', d: 'M5 11a5 5 0 0 1 9.6-1.8A4 4 0 1 1 17 17H6a3 3 0 0 1-1-6zM6 21h12' },
+poison: { label: 'مسموم', color: '#A6E08F', bg: '#16261A', d: 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11zM10 14h.01M14 16h.01' }
+};
+const f = (name, ring, hp, mp, gold, st, i) => ({ name, initial: name[0], ring, hp: Math.round(hp / 40 * 100) + '%', hpN: String(hp), mp: String(mp), gold: String(gold), icons: st.map((k) => S[k]),
+border: this.state.tgt === i ? '#F6DE8D' : '#3A3020', glow: this.state.tgt === i ? '0 0 18px rgba(246,222,141,0.45)' : 'none', pick: () => this.setState({ tgt: i, shot: 0 }) });
+const foes = [
+f('أحمد', '#C8443A', 18, 4, 30, ['curse', 'fog'], 0),
+f('سجاد', '#3F86C9', 34, 9, 12, [], 1),
+f('مصطفى', '#7B4FB8', 9, 2, 40, ['poison'], 2)
+];
+const sel = hand[this.state.sel];
+const tgt = foes[this.state.tgt];
+const n = this.state.shot;
+const v = n % 2 ? 'A' : 'B';
+const on = n > 0;
+const dmg = (sel.value.match(/\d+/) || ['0'])[0];
+const isAtk = sel.type === 'هجوم';
+return {
+foes, hand, sel, tgt,
+aFly: on ? 'kkFly' + v + ' 1.4s cubic-bezier(.5,0,.8,.4) forwards' : 'none',
+aAtk: on ? 'kkAtk' + v + ' 1.4s ease-out' : 'none',
+aHit: on ? 'kkHit' + v + ' 1.4s linear' : 'none',
+aPop: on ? 'kkPop' + v + ' 1.4s ease-out forwards' : 'none',
+pop: isAtk ? '-' + dmg : sel.value,
+popColor: isAtk ? '#FF7A6E' : '#F6DE8D',
+animLabel: 'أبو الحسن يرمي ' + sel.name + ' على ' + tgt.name,
+cta: 'ارمي ' + sel.name + ' على ' + tgt.name,
+fire: () => { this.setState({ shot: n + 1 }); this.slap(); }
+};
+}
+}
+</script>
+</body>
+</html>

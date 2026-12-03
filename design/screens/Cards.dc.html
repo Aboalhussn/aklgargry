@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>أنواع البطاقات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A08}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1100px; height: 760px; box-sizing: border-box; padding: 48px 56px; background: radial-gradient(ellipse at 50% 100%, #1E180B 0%, #0B0A08 65%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Aref Ruqaa', serif; font-size: 48px; color: #E8C766">البطاقات</h1>
+<p style="margin: 0; font-size: 15px; color: #B7A986">كل بطاقة تستعملها تنعوّض ببطاقة عشوائية · لون الشريط يبيّن نوعها</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div style="width: 150px; height: 228px; box-sizing: border-box; border-radius: 14px; border: 2px solid #D4AF37; background: #14110B; padding: 6px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 18px {{c.glow}}">
+<div style="height: 24px; border-radius: 8px 8px 0 0; background: {{c.color}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 12px; font-weight: 800; color: #FFF8E6"><span>{{c.type}}</span><span dir="ltr">{{c.cost}}</span></div>
+<div style="flex: 1; background: radial-gradient(circle at 50% 45%, {{c.glow}} 0%, #0C0A06 70%); border-left: 1px solid #3A3020; border-right: 1px solid #3A3020; display: flex; align-items: center; justify-content: center">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#F0D27A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+</div>
+<div style="background: #1C170D; border-radius: 0 0 8px 8px; border-top: 1px solid #D4AF37; padding: 6px 6px 8px; text-align: center; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Aref Ruqaa', serif; font-size: 18px; color: #E8C766; line-height: 1.2">{{c.name}}</span>
+<span style="font-size: 12px; font-weight: 700; color: #F5ECD6">{{c.value}}</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #B7A986; text-align: center">{{c.note}}</p>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div style="width: 150px; height: 228px; box-sizing: border-box; border-radius: 14px; border: 2px solid #D4AF37; background: radial-gradient(circle at 50% 50%, #2E2410, #0C0A06 75%); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6)">
+<div style="width: 124px; height: 202px; box-sizing: border-box; border: 1px solid rgba(212,175,55,0.5); border-radius: 9px; display: flex; align-items: center; justify-content: center">
+<svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.2" aria-hidden="true"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #B7A986; text-align: center">ظهر البطاقة</p>
+</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; border-top: 1px solid #3A3020; padding-top: 24px">
+<span style="font-size: 14px; color: #B7A986">كل لاعب يبدي بـ</span>
+<span style="font-size: 14px; font-weight: 700; color: #F09A90">40 صحة</span>
+<span style="font-size: 14px; color: #3A3020">·</span>
+<span style="font-size: 14px; font-weight: 700; color: #8EC3F2">10 مانا</span>
+<span style="font-size: 14px; color: #3A3020">·</span>
+<span style="font-size: 14px; font-weight: 700; color: #E8C766">20 ذهب</span>
+<span style="font-size: 14px; color: #3A3020">·</span>
+<span style="font-size: 14px; font-weight: 700">8 بطاقات عشوائية</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+cards: [
+{ type: 'هجوم', cost: '', name: 'سيف الفجر', value: 'ضرر 9', color: '#A8352C', glow: 'rgba(200,68,58,0.35)', note: 'تضرب لاعب واحد. تگدر تضيف عليه بطاقة تقوية.', icon: 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2' },
+{ type: 'دفاع', cost: '', name: 'درع العنقاء', value: 'يصد 7', color: '#7A6420', glow: 'rgba(212,175,55,0.3)', note: 'تستعمله من ينضرب عليك، يقلل الضرر أو يصدّه.', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
+{ type: 'سحر', cost: 'MP 6', name: 'لهيب التنين', value: 'ضرر 6 للكل', color: '#2F6CA8', glow: 'rgba(63,134,201,0.35)', note: 'يصرف مانا. نار، شفاء، برق… أقوى بس يكلف.', icon: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4 0-3-2-5 0-9z' },
+{ type: 'ذهب', cost: '', name: 'كيس الذهب', value: '+15 ذهب', color: '#8C6E18', glow: 'rgba(232,199,102,0.3)', note: 'تشتري بيه بطاقات من لاعب ثاني أو تبادل.', icon: 'M8 4h8l-2 3h-4zM7 9h10c2 3 3 6 3 8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4c0-2 1-5 3-8zM12 12v6M10 13.5h3a1.2 1.2 0 0 1 0 2.4h-2a1.2 1.2 0 0 0 0 2.4h3' },
+{ type: 'لعنة', cost: 'MP 4', name: 'لعنة الضباب', value: 'جولتين', color: '#5E3C91', glow: 'rgba(123,79,184,0.4)', note: 'الملعون ما يشوف بطاقاته. بعض اللعنات تنتقل.', icon: 'M12 3a7 7 0 0 0-7 7c0 3 2 4 2 6v2h10v-2c0-2 2-3 2-6a7 7 0 0 0-7-7zM9.5 11h.01M14.5 11h.01M10 21h4M9 18v3M15 18v3' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
