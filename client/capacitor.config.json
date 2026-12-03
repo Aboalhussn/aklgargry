@@ -1,0 +1,7 @@
+{
+  "appId": "com.aboalhussn.akulkarkari",
+  "appName": "Akul Karkari Habibi",
+  "webDir": "dist",
+  "android": { "allowMixedContent": true },
+  "server": { "androidScheme": "https", "cleartext": true }
+}
