@@ -8,18 +8,18 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Cairo:wght@400;600;700;800&amp;family=Cinzel:wght@600;700&amp;family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B0A08}
 a{color:#E8C766}a:hover{color:#F6DE8D}
 </style>
 </helmet>
-<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: radial-gradient(ellipse at 50% 22%, #33280F 0%, #120F09 45%, #070605 100%); color: #F5ECD6; font-family: Cairo, sans-serif; display: flex; flex-direction: column">
+<div dir="{{dir}}" style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 24px 32px; background: radial-gradient(ellipse at 50% 22%, #33280F 0%, #120F09 45%, #070605 100%); color: #F5ECD6; font-family: {{font}}; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; align-items: center">
-<button type="button" aria-label="الإعدادات" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #3A3020; background: rgba(22,19,13,0.8); color: #E8C766; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
+<button type="button" aria-label="{{t.settings}}" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #3A3020; background: rgba(22,19,13,0.8); color: #E8C766; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
 <div role="group" aria-label="اللغة" style="display: flex; border: 1px solid #3A3020; border-radius: 14px; overflow: hidden; height: 44px">
-<button type="button" style="width: 52px; border: 0; background: #2A2312; color: #E8C766; font-family: Cairo, sans-serif; font-weight: 800; font-size: 15px">ع</button>
-<button type="button" style="width: 52px; border: 0; background: transparent; color: #B7A986; font-family: Cinzel, serif; font-weight: 700; font-size: 14px">EN</button>
+<button type="button" onClick="{{toAr}}" aria-pressed="{{isAr}}" style="width: 52px; border: 0; background: {{arBg}}; color: {{arFg}}; font-family: Cairo, sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">ع</button>
+<button type="button" onClick="{{toEn}}" aria-pressed="{{isEn}}" style="width: 52px; border: 0; background: {{enBg}}; color: {{enFg}}; font-family: Cinzel, serif; font-weight: 700; font-size: 14px; cursor: pointer">EN</button>
 </div>
 </div>
 
@@ -29,27 +29,43 @@ a{color:#E8C766}a:hover{color:#F6DE8D}
 <dc-import name="Main" hint-size="512px,512px"></dc-import>
 </div>
 </div>
-<h1 style="margin: 16px 0 0; font-family: 'Aref Ruqaa', serif; font-size: 44px; font-weight: 700; color: #E8C766; line-height: 1.15; text-shadow: 0 0 24px rgba(212,175,55,0.4)">اكل كركري حبيبي</h1>
-<p style="margin: 0; font-size: 15px; color: #B7A986">معركة بطاقات وية أصدقاءك · ٢–٦ لاعبين</p>
+<h1 style="margin: 16px 0 0; font-family: {{titleFont}}; font-size: {{titleSize}}; font-weight: 700; color: #E8C766; line-height: 1.15; text-align: center; text-shadow: 0 0 24px rgba(212,175,55,0.4)">{{t.title}}</h1>
+<p style="margin: 0; font-size: 15px; color: #B7A986">{{t.tag}}</p>
 </div>
 
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
-<label for="pname" style="font-size: 14px; font-weight: 700; color: #B7A986">اسمك بالمعركة</label>
-<input id="pname" type="text" value="أبو الحسن" style="height: 56px; box-sizing: border-box; border-radius: 16px; border: 1px solid #3A3020; background: #16130D; color: #F5ECD6; padding: 0 18px; font-family: Cairo, sans-serif; font-size: 17px; font-weight: 700">
-<a href="Lobby.dc.html" style="height: 58px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 0 28px rgba(212,175,55,0.35)">سوّي غرفة</a>
-<div style="display: flex; align-items: center; gap: 12px; color: #6F6450; font-size: 13px"><div style="flex: 1; height: 1px; background: #3A3020"></div><span>أو ادخل غرفة صديقك</span><div style="flex: 1; height: 1px; background: #3A3020"></div></div>
+<label for="pname" style="font-size: 14px; font-weight: 700; color: #B7A986">{{t.name}}</label>
+<input id="pname" type="text" value="{{t.nameVal}}" style="height: 56px; box-sizing: border-box; border-radius: 16px; border: 1px solid #3A3020; background: #16130D; color: #F5ECD6; padding: 0 18px; font-family: {{font}}; font-size: 17px; font-weight: 700">
+<a href="Lobby.dc.html" style="height: 58px; border-radius: 16px; border: 1px solid #F6DE8D; background: linear-gradient(180deg, #F0D27A, #C99B2B); color: #1A1307; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 0 28px rgba(212,175,55,0.35)">{{t.create}}</a>
+<div style="display: flex; align-items: center; gap: 12px; color: #6F6450; font-size: 13px"><div style="flex: 1; height: 1px; background: #3A3020"></div><span>{{t.or}}</span><div style="flex: 1; height: 1px; background: #3A3020"></div></div>
 <div style="display: flex; gap: 10px">
-<label for="rcode" style="position: absolute; width: 1px; height: 1px; overflow: hidden">كود الغرفة</label>
-<input id="rcode" type="text" placeholder="كود الغرفة" dir="ltr" style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 16px; border: 1px solid #3A3020; background: #16130D; color: #F5ECD6; padding: 0 18px; font-family: Cinzel, serif; font-size: 18px; letter-spacing: 4px; text-align: center">
-<a href="Lobby.dc.html" style="width: 96px; height: 56px; border-radius: 16px; border: 1.5px solid #D4AF37; color: #E8C766; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">ادخل</a>
+<label for="rcode" style="position: absolute; width: 1px; height: 1px; overflow: hidden">{{t.code}}</label>
+<input id="rcode" type="text" placeholder="{{t.code}}" dir="ltr" style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 16px; border: 1px solid #3A3020; background: #16130D; color: #F5ECD6; padding: 0 18px; font-family: Cinzel, serif; font-size: 18px; letter-spacing: 4px; text-align: center">
+<a href="Lobby.dc.html" style="width: 96px; height: 56px; border-radius: 16px; border: 1.5px solid #D4AF37; color: #E8C766; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">{{t.join}}</a>
 </div>
-<a href="#" style="align-self: center; margin-top: 6px; font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center">شلون تنلعب؟</a>
+<a href="#" style="align-self: center; margin-top: 6px; font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center">{{t.how}}</a>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-renderVals() { return {}; }
+constructor(p) { super(p); this.state = { lang: 'ar' }; }
+renderVals() {
+const ar = this.state.lang === 'ar';
+const T = {
+ar: { settings: 'الإعدادات', title: 'اكل كركري حبيبي', tag: 'معركة بطاقات وية أصدقاءك · ٢–٦ لاعبين', name: 'اسمك بالمعركة', nameVal: 'أبو الحسن', create: 'سوّي غرفة', or: 'أو ادخل غرفة صديقك', code: 'كود الغرفة', join: 'ادخل', how: 'شلون تنلعب؟' },
+en: { settings: 'Settings', title: 'Akul Karkari Habibi', tag: 'A card battle with your friends · 2–6 players', name: 'Your battle name', nameVal: 'Abo Al-Hassan', create: 'Create a room', or: "or join a friend's room", code: 'Room code', join: 'Join', how: 'How to play?' }
+};
+return {
+t: ar ? T.ar : T.en, dir: ar ? 'rtl' : 'ltr',
+font: ar ? 'Cairo, sans-serif' : 'Inter, Cairo, sans-serif',
+titleFont: ar ? "'Aref Ruqaa', serif" : 'Cinzel, serif', titleSize: ar ? '44px' : '30px',
+isAr: ar, isEn: !ar,
+arBg: ar ? '#2A2312' : 'transparent', arFg: ar ? '#E8C766' : '#B7A986',
+enBg: ar ? 'transparent' : '#2A2312', enFg: ar ? '#B7A986' : '#E8C766',
+toAr: () => this.setState({ lang: 'ar' }), toEn: () => this.setState({ lang: 'en' })
+};
+}
 }
 </script>
 </body>
