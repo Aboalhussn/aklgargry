@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dict, Lang } from '../i18n';
 import type { ChatMsg, Fx, View, PlayerV } from '../net';
 import { CARDS, STATUS_ICON, artUrl, cardName } from '../cards';
-import { Card, CardBack, Svg, Art } from '../ui/Card';
+import { Card, CardBack, CardZoom, Svg, Art } from '../ui/Card';
 import Chat from '../ui/Chat';
-import { chime, clang, slap } from '../sound';
+import { chime, clang, slap, whoosh } from '../sound';
 
 type Props = {
   t: Dict; lang: Lang; view: View; me: string; host: string; fxBatch: { id: number; fx: Fx[] } | null; chat: ChatMsg[];
@@ -17,6 +17,7 @@ const REACT_LABEL: Record<string, keyof Dict> = {
 };
 type Flyer = { key: number; card: string; x0: number; y0: number; x1: number; y1: number };
 type Pop = { key: number; x: number; y: number; text: string; color: string };
+type Shield = { key: number; x: number; y: number; cards: string[]; text: string };
 
 function Status({ st, t, size = 22 }: { st: Record<string, number>; t: Dict; size?: number }) {
   return (
@@ -52,6 +53,9 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
   const [flyers, setFlyers] = useState<Flyer[]>([]);
   const [pops, setPops] = useState<Pop[]>([]);
   const [shake, setShake] = useState<Record<string, number>>({});
+  const [shields, setShields] = useState<Shield[]>([]);
+  const [zoom, setZoom] = useState<string | null>(null);
+  const [peek, setPeek] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now() / 1000);
   const skew = useRef(0);
   const seenChat = useRef(chat.length);
@@ -82,6 +86,11 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
     setPops((p) => [...p, { key, x: c.x, y: c.y - 20, text, color }]);
     setTimeout(() => setPops((p) => p.filter((x) => x.key !== key)), 1150);
   };
+  const showShield = (pid: string, cards: string[], text: string) => {
+    const c = center(pid); const key = ++fxKey.current;
+    setShields((x) => [...x, { key, x: c.x, y: c.y, cards, text }]);
+    setTimeout(() => setShields((x) => x.filter((y) => y.key !== key)), 1700);
+  };
   const doShake = (pid: string) => { setShake((s) => ({ ...s, [pid]: (s[pid] || 0) + 1 })); };
 
   useEffect(() => {
@@ -94,12 +103,12 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
         const src = String(e.src), to = String(e.to), card = String(e.card);
         later(d, () => {
           const a = center(src), b = center(to); const key = ++fxKey.current;
-          setFlyers((f) => [...f, { key, card, x0: a.x, y0: a.y, x1: b.x, y1: b.y }]);
+          setFlyers((f) => [...f, { key, card, x0: a.x, y0: a.y, x1: b.x, y1: b.y }]); whoosh();
           setTimeout(() => setFlyers((f) => f.filter((x) => x.key !== key)), 700);
         });
         later(d + 600, () => {
           const through = Number(e.through);
-          if (through > 0) { slap(Math.min(1.6, 0.7 + through / 12)); doShake(to); pop(to, `-${through}`, '#FF7A6E'); }
+          if (through > 0) { slap(Math.min(1.8, 0.9 + through / 10)); navigator.vibrate?.(through >= 8 ? [40, 30, 60] : 40); doShake(to); pop(to, `-${through}`, '#FF7A6E'); }
           else { clang(); pop(to, lang === 'ar' ? 'صدّها!' : 'Blocked!', '#F6DE8D'); }
         });
         delay += 900;
@@ -110,8 +119,13 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
         later(d, () => pop(String(e.to), `+${e.amt}`, '#7FC79A')); delay += 350;
       } else if (e.t === 'curse') {
         later(d, () => { pop(String(e.to), t.st[String(e.status)] ?? '', '#C9AEF0'); doShake(String(e.to)); }); delay += 600;
+      } else if (e.t === 'defend') {
+        const by = String(e.by), cards = (e.cards as string[]) || [];
+        later(d, () => { clang(); showShield(by, cards, `${lang === 'ar' ? 'يصد' : 'Blocks'} ${e.block}`); });
+        delay += 550;
       } else if (e.t === 'react' || e.t === 'sealed') {
-        later(d, () => toast(`${name(String(e.by))}: ${cardName(String(e.card), lang)}`)); delay += 300;
+        const by = String(e.by), card = String(e.card);
+        later(d, () => { clang(); showShield(by, [card], cardName(card, lang)); }); delay += 550;
       } else if (e.t === 'ascend') {
         later(d, () => toast(e.to === me ? (lang === 'ar' ? 'صعدت!' : 'You ascended!') : (lang === 'ar' ? `${name(String(e.to))} صعد!` : `${name(String(e.to))} ascended!`))); delay += 400;
       } else if (e.t === 'turn' && e.p === me) {
@@ -130,7 +144,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
   const selCard = sel ? hand.find((c) => c.uid === sel) : null;
   const selDef = selCard ? CARDS[selCard.id] : null;
   const tapCard = (uid: string) => {
-    if (!myTurn || fog) return;
+    if (!myTurn || fog) { setPeek(peek === uid ? null : uid); return; }
     const c = hand.find((x) => x.uid === uid)!; const d = CARDS[c.id];
     if (selDef?.type === 'attack' && d.type === 'attackPlus' && selCard!.id !== 'worldsplitter') {
       setPlus((p) => (p.includes(uid) ? p.filter((x) => x !== uid) : p.length < 2 ? [...p, uid] : p));
@@ -242,11 +256,15 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
           <h2 className="title" style={{ fontSize: myTurn ? 40 : 24, textAlign: 'center' }}>{curName}</h2>
         )}
         {myTurn && !fog && <span style={{ fontSize: 13, color: 'var(--muted)', textAlign: 'center' }}>{selDef?.type === 'attack' ? t.pickPlus : t.pickCard}</span>}
-        {selDef && myTurn && (
-          <div className="panel" style={{ padding: '8px 12px', fontSize: 13, lineHeight: 1.6, color: '#CFC2A2', textAlign: 'center', maxWidth: 360 }}>
-            <b style={{ color: '#E8C766' }}>{cardName(selDef.id, lang)}</b> — {lang === 'ar' ? selDef.effectAr : selDef.effectEn}
-          </div>
-        )}
+        {(() => {
+          const info = myTurn ? selDef : (peek ? CARDS[hand.find((c) => c.uid === peek)?.id ?? ''] : null);
+          return info ? (
+            <div className="panel" style={{ padding: '8px 12px', fontSize: 13, lineHeight: 1.6, color: '#CFC2A2', textAlign: 'center', maxWidth: 360 }} onClick={() => setZoom(info.id)}>
+              <b style={{ color: '#E8C766' }}>{cardName(info.id, lang)}</b> — {lang === 'ar' ? info.effectAr : info.effectEn}
+              <div style={{ fontSize: 11, color: 'var(--dim)', marginTop: 2 }}>{lang === 'ar' ? 'اضغط مطولاً على أي بطاقة حتى تكبر' : 'Press and hold any card to enlarge it'}</div>
+            </div>
+          ) : null;
+        })()}
       </div>
 
       {/* me */}
@@ -275,7 +293,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${gridCols}, minmax(0,1fr))`, gap: 7, justifyItems: 'center' }}>
           {hand.map((c) => (
             <Card key={c.uid} id={c.id} lang={lang} t={t} w={gridCols === 5 ? 68 : 84} h={gridCols === 5 ? 96 : 116}
-              sel={sel === c.uid} plus={plus.includes(c.uid)} onClick={() => tapCard(c.uid)}
+              sel={sel === c.uid || (!myTurn && peek === c.uid)} plus={plus.includes(c.uid)} onClick={() => tapCard(c.uid)} onLongPress={() => setZoom(c.id)}
               off={myTurn && !!selDef && selDef.type === 'attack' && c.uid !== sel && CARDS[c.id].type !== 'attackPlus'} />
           ))}
         </div>
@@ -308,7 +326,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
               {remaining !== null && <span className="ltr" style={{ color: 'var(--hp-t)', fontWeight: 700 }}>0:{String(remaining).padStart(2, '0')}</span>}
             </div>
             <div className="row" style={{ gap: 14 }}>
-              <Card id={pend.card} lang={lang} t={t} w={112} h={156} value={pend.kind === 'curse' ? '' : pend.dmg} />
+              <Card id={pend.card} lang={lang} t={t} w={112} h={156} value={pend.kind === 'curse' ? '' : pend.dmg} onClick={() => setZoom(pend.card)} onLongPress={() => setZoom(pend.card)} />
               <div className="col grow" style={{ gap: 6 }}>
                 <span style={{ fontSize: 16 }}><b>{name(pend.src)}</b> {pend.kind === 'curse' ? t.curseYou : t.hitsYou}</span>
                 <span className="title" style={{ fontSize: 22 }}>{cardName(pend.card, lang)}</span>
@@ -342,7 +360,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
                     if (!c.id) return null;
                     const on = defSel.includes(u);
                     return <Card key={u} id={c.id} lang={lang} t={t} w={78} h={108} sel={on} value={pend.kind === 'curse' ? '✓' : view.blockValues?.[u]}
-                      onClick={() => setDefSel((s) => (on ? s.filter((x) => x !== u) : s.length < 2 ? [...s, u] : s))} />;
+                      onLongPress={() => setZoom(c.id)} onClick={() => setDefSel((s) => (on ? s.filter((x) => x !== u) : s.length < 2 ? [...s, u] : s))} />;
                   })}
                 </div>
               </div>
@@ -360,7 +378,7 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
         <div className="sheet">
           <div className="inner col" style={{ alignItems: 'center', gap: 12 }}>
             <span><b>{name(view.seal.src)}</b> {t.sealAsk}</span>
-            <Card id={view.seal.card} lang={lang} t={t} w={120} h={168} />
+            <Card id={view.seal.card} lang={lang} t={t} w={120} h={168} onClick={() => setZoom(view.seal!.card)} />
             {view.seal.uids.length > 0 && <button className="btn" style={{ width: '100%' }} onClick={() => act('seal', { uid: view.seal!.uids[0] })}>{t.useSeal}</button>}
             <button className="btn ghost" style={{ width: '100%' }} onClick={() => act('seal', {})}>{t.letIt}</button>
           </div>
@@ -410,6 +428,17 @@ export default function Game({ t, lang, view, me, host, fxBatch, chat, act, onCh
           <img src={artUrl(f.card)} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
         </div>
       ))}
+      {shields.map((sh) => (
+        <div key={sh.key} className="shieldshow" style={{ left: sh.x, top: sh.y }}>
+          <div className="row" style={{ gap: 4, justifyContent: 'center' }}>
+            {sh.cards.map((c, i) => (
+              <span key={i} className="kcard" style={{ width: 46, height: 60, padding: 1, borderColor: '#F6DE8D' }}><span className="art"><Art id={c} iconSize={20} /></span></span>
+            ))}
+          </div>
+          <span style={{ fontSize: 12, fontWeight: 800, color: '#F6DE8D', whiteSpace: 'nowrap', textShadow: '0 1px 4px #000' }}>{sh.text}</span>
+        </div>
+      ))}
+      {zoom && <CardZoom id={zoom} lang={lang} t={t} onClose={() => setZoom(null)} />}
       {pops.map((p) => (
         <div key={p.key} className="popnum ltr" style={{ left: p.x, top: p.y, color: p.color }}>{p.text}</div>
       ))}
